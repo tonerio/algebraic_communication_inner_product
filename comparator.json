@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "AlgCommIP.real_ip_lower_bound",
+    "AlgCommIP.complex_ip_lower_bound",
+    "AlgCommIP.complex_ip_n1_cost_one",
+    "AlgCommIP.real_ip_upper_bound",
+    "AlgCommIP.complex_ip_upper_bound"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

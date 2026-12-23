@@ -1,0 +1,21 @@
+name = "algebraic_communication_inner_product"
+version = "1.0.0"
+defaultTargets = ["AlgCommIP", "Challenge", "Solution"]
+moreLeanArgs = ["-DautoImplicit=false", "-DrelaxedAutoImplicit=false"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "AlgCommIP"
+roots = ["AlgCommIP.Model", "AlgCommIP.Proof"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

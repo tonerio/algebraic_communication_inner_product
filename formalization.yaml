@@ -1,0 +1,111 @@
+version: "v0.4"
+project:
+  name: "Exact 2n probabilistic algebraic communication complexity of inner product"
+  description: >-
+    We resolve the open question of Blanc, Dwivedi, Hansen, Limaye, and Mahajan
+    (arXiv:2609.17082v2, Section 6.3, following Theorem 6.10) by proving the tight 2n lower
+    bound on the bounded-error probabilistic algebraic communication complexity of the real
+    inner-product threshold S(IP_n) for all n >= 1 and the complex inner-product variety
+    V(IP_n) for all n >= 2. We also prove matching deterministic 2n upper bounds for all n
+    and an explicit cost-1 bounded-error probabilistic protocol for V(IP_1) over C showing
+    that the n >= 2 threshold is sharp.
+  authors: [tonerio]
+  responsible_maintainers: [tonerio]
+  license: Apache-2.0
+
+repository:
+  role: substantive-development
+classification:
+  arxiv: [cs.CC]
+  msc2020: [68Q11, 68Q17]
+
+sources:
+  - title: "Tight Lower Bounds for Algebraic Communication and Applications"
+    authors: ["Manon Blanc", "Prateek Dwivedi", "Magnus Rahbek Dalgaard Hansen", "Nutan Limaye", "Meena Mahajan"]
+    id: "https://arxiv.org/abs/2609.17082"
+    type: paper
+    location: "arXiv:2609.17082v2 (17 October 2026): Section 1.3, Section 2.2 (Definitions 2.8 and 2.9), Section 6.3 (Theorem 6.10 and the open 2n question)"
+    relationship: background
+    note: >-
+      Defines deterministic and probabilistic algebraic communication protocols over R and C,
+      proves a 2n - 4 lower bound for S(IP_n) and V(IP_n), and asks whether a 2n lower bound
+      can be proved. Definitions 2.8 and 2.9 are formalized in AlgCommIP/Model.lean.
+    author_endorsement: not-contacted
+  - title: "Probabilistic communication complexity over the reals"
+    authors: ["Dima Grigoriev"]
+    id: "https://doi.org/10.1007/s00037-008-0255-z"
+    type: paper
+    relationship: background
+    note: >-
+      Earlier 2n - 6 algebraic communication lower bound for inner product.
+    author_endorsement: not-contacted
+  - title: "Derivation-based 2n algebraic communication lower bound for inner product"
+    type: original-proof
+    location: "AlgCommIP/Proof.lean"
+    relationship: other
+    note: >-
+      Complete original Lean 4 proof using univariate decomposition, Jacobian kernel derivations,
+      and one-dimensional line perturbations, together with matching upper bounds and the
+      sharpness construction at n = 1 over C.
+
+status:
+  scope: >-
+    All five named theorems are proved without placeholders for arbitrary-degree multivariate
+    polynomial messages and tests over R and C and finite-support bounded-error (<= 1/3)
+    probabilistic protocols. Counts exclude only the intentional isolated statement placeholders
+    in Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+  main_results:
+    - declaration: AlgCommIP.real_ip_lower_bound
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: AlgCommIP.complex_ip_lower_bound
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: AlgCommIP.complex_ip_n1_cost_one
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: AlgCommIP.real_ip_upper_bound
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: AlgCommIP.complex_ip_upper_bound
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+
+fidelity:
+  divergences: >-
+    Messages and tests are represented directly as Mathlib MvPolynomial terms over R and C,
+    matching the unbounded-degree polynomial semantics of Definitions 2.8 and 2.9 of
+    arXiv:2609.17082v2. Finite-support probability distributions are encoded as lists of
+    positive real weights summing to 1. Both lower bounds strengthen the n >= 3 range to the
+    exact sharp ranges n >= 1 (over R) and n >= 2 (over C).
+
+automation:
+  methods:
+    - method: agent
+      models: ["Google Gemini"]
+      tool_setup: >-
+        Lean 4.36.0 and Mathlib with lake, leanchecker, and Comparator.
+  notes: >-
+    Developed under the author's direction using AI-assisted proof search, Lean 4
+    formalization, and documentation workflows, with every theorem and certificate
+    checked independently by the Lean 4 kernel, leanchecker, and Comparator.
+
+review:
+  status: self-assessed
+  notes: >-
+    Verified mechanically via lake build (-DwarningAsError=true), axiom audit,
+    leanchecker, and multi-kernel Comparator alongside author inspection of the
+    specification in Challenge.lean; not externally peer-reviewed.
